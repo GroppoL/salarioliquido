@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="imposto"/>
+        <attribute name="authors" value="livia.groppo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-09-03 02:31:03 "/>
+        <attribute name="created" value="bGl2aWEuZ3JvcHBvO1NBTjA2NzQzOTRXMTEtMTsyMDI1LTA4LTI4OyIwNDoyMzozMiAiOzMzMTI="/>
+        <attribute name="edited" value="bGl2aWEuZ3JvcHBvO1NBTjA2NzQzOTRXMTEtMTsyMDI1LTA5LTAzOyIwMjozMTowMyAiOzM7MzQxMQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="salarioliquido, horatrabalhada, valorhora, imposto, desconto, salbruto" type="Real" array="False" size=""/>
+            <output expression="&quot;Qual seu n&#250;mero de horas trabalhadas?&quot;" newline="True"/>
+            <input variable="horatrabalhada"/>
+            <output expression="&quot;Qual o valor da sua hora trabalhada no m&#234;s?&quot;" newline="True"/>
+            <input variable="valorhora"/>
+            <assign variable="salbruto" expression="horatrabalhada * valorhora"/>
+            <if expression="salbruto &gt;= 2000">
+                <then>
+                    <assign variable="imposto" expression="salbruto * 5/100"/>
+                </then>
+                <else>
+                    <assign variable="imposto" expression="0"/>
+                </else>
+            </if>
+            <assign variable="salarioliquido" expression="salbruto - imposto"/>
+            <output expression="&quot;Seu sal&#225;rio bruto &#233; R$&quot; &amp; salbruto &amp; &quot;. O imposto a ser pago &#233; de R$&quot; &amp; imposto &amp; &quot;, e seu sal&#225;rio l&#237;quido &#233; de R$&quot; &amp; salarioliquido" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
